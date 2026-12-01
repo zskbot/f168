@@ -1,0 +1,42 @@
+name: OV88 Preview CI
+
+on:
+  push:
+    branches:
+      - feature/ov88-black-red-gold
+  pull_request:
+    branches:
+      - feature/ov88-black-red-gold
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ov88-preview-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: node --check scripts/ov88-preview.js
+      - name: Validate Preview structure
+        run: node scripts/validate-preview.mjs
+      - name: Upload static Preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ov88-preview-static
+          path: |
+            index.html
+            styles/
+            scripts/
+          if-no-files-found: error
+          retention-days: 7
