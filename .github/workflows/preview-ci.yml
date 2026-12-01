@@ -1,0 +1,91 @@
+name: F168 Preview CI
+
+on:
+  push:
+    branches:
+      - preview/f168-ci-cloudflare
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: f168-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  inspect-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
+
+      - name: Validate and extract source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f f1686s.zip
+          unzip -t f1686s.zip
+          mkdir -p .preview-work/extracted
+          unzip -q f1686s.zip -d .preview-work/extracted
+          echo "Archive entries:"
+          find .preview-work/extracted -maxdepth 4 -type f | sort | head -300
+          echo "Extracted file count: $(find .preview-work/extracted -type f | wc -l)"
+
+      - name: Detect project and run available checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT=".preview-work/extracted"
+          MANIFEST="$(find "$ROOT" -name package.json -not -path '*/node_modules/*' -print -quit)"
+          if [ -n "$MANIFEST" ]; then
+            PROJECT_DIR="$(dirname "$MANIFEST")"
+            echo "Project manifest: $MANIFEST"
+            cd "$PROJECT_DIR"
+            if [ -f package-lock.json ]; then
+              npm ci
+            elif [ -f pnpm-lock.yaml ]; then
+              corepack enable
+              pnpm install --frozen-lockfile
+            elif [ -f yarn.lock ]; then
+              corepack enable
+              yarn install --immutable
+            else
+              npm install
+            fi
+            node -e "const p=require('./package.json'); console.log(JSON.stringify({name:p.name,scripts:p.scripts||{},dependencies:Object.keys(p.dependencies||{}).length,devDependencies:Object.keys(p.devDependencies||{}).length},null,2))"
+            if node -e "process.exit(require('./package.json').scripts?.test ? 0 : 1)"; then
+              npm test -- --runInBand || npm test
+            else
+              echo "No test script found; skipping tests."
+            fi
+            if node -e "process.exit(require('./package.json').scripts?.build ? 0 : 1)"; then
+              npm run build
+            else
+              echo "No build script found; skipping build."
+            fi
+          else
+            echo "No package.json found in extracted archive. Build system requires manual identification."
+            find "$ROOT" -maxdepth 3 -type f | sort | head -300
+          fi
+
+      - name: Upload extracted source and build outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: f168-preview-source-and-build
+          path: |
+            .preview-work/extracted
+            .preview-work/extracted/**/dist
+            .preview-work/extracted/**/build
+            .preview-work/extracted/**/out
+          if-no-files-found: warn
+          retention-days: 7
