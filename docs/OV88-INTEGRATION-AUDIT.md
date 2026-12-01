@@ -40,3 +40,25 @@ Không an toàn khi thay trang OV88 hiện tại bằng HTML snapshot và tuyên
 - Tài nguyên ZIP: đã kiểm kê, chưa nhập nguyên gói vào repo.
 - Đăng nhập / game / giao dịch: chưa tích hợp, chưa kiểm thử.
 - Production / DNS: không thay đổi.
+
+
+## Cập nhật triển khai Preview UI (2026-12-01)
+
+Đã triển khai thêm trên nhánh `feature/ov88-black-red-gold`:
+
+- `index.html`: nối stylesheet và script Preview; thay danh mục tĩnh bằng bộ lọc sảnh có trạng thái; gắn phân loại cho các thẻ trò chơi; thêm hộp thông báo khi người dùng chọn đăng nhập/đăng ký.
+- `scripts/ov88-preview.js`: menu mobile có trạng thái ARIA; bộ lọc sảnh; đóng/mở thông báo bằng nút, click nền và phím Escape.
+- `styles/ov88-theme.css`: bổ sung giao diện cho bộ lọc và hộp thông báo.
+- Các nút tài khoản chỉ thông báo backend chưa kết nối; không nhận mật khẩu, OTP, thông tin cá nhân hoặc thanh toán.
+
+### Kiểm tra sau cập nhật
+
+- GitHub xác nhận các tệp trên tồn tại trên nhánh Preview.
+- Combined commit status hiện không có status checks; GitHub Actions trả về 0 workflow runs cho nhánh này tại thời điểm kiểm tra. Vì vậy chưa thể kết luận CI đã pass.
+- Chưa có URL Preview được triển khai và xác minh.
+- Chưa tích hợp API đăng nhập, tài khoản, trò chơi, ví, nạp/rút hoặc dữ liệu nhà cung cấp.
+- Không lấy bundle JavaScript từ `f1686s.com`; việc đó vẫn nằm ngoài phạm vi triển khai độc lập từ ZIP hiện có cho đến khi quyền sử dụng được xác nhận rõ ràng.
+
+### An toàn triển khai
+
+Không sửa `main`, không tạo/merge PR, không deploy Production, không thay đổi DNS và không tạo tài nguyên trả phí trong cập nhật này.
