@@ -40,7 +40,7 @@ jobs:
             exit 1
           fi
           if [ "${#indexes[@]}" -gt 1 ]; then
-            printf '%s\\n' "${indexes[@]}"
+            printf '%s\n' "${indexes[@]}"
             echo "::error::Multiple index.html files found; refusing to guess the site root"
             exit 1
           fi
