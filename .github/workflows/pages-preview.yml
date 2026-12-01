@@ -40,7 +40,7 @@ jobs:
             exit 1
           fi
           if [ "${#indexes[@]}" -gt 1 ]; then
-            printf '%s\n' "${indexes[@]}"
+            printf '%s\\n' "${indexes[@]}"
             echo "::error::Multiple index.html files found; refusing to guess the site root"
             exit 1
           fi
@@ -51,6 +51,35 @@ jobs:
           touch dist/.nojekyll
           echo "Published files: $(find dist -type f | wc -l)"
           echo "Index bytes: $(wc -c < dist/index.html)"
+
+      - name: Apply OV88 brand to text assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+
+          allowed = {".html", ".htm", ".css", ".js", ".json", ".svg", ".xml", ".md", ".txt", ".webmanifest"}
+          changed_files = 0
+          replacements = 0
+
+          for path in Path("dist").rglob("*"):
+              if not path.is_file() or path.suffix.lower() not in allowed:
+                  continue
+              try:
+                  original = path.read_text(encoding="utf-8")
+              except (UnicodeDecodeError, OSError):
+                  continue
+              updated = original.replace("F168", "OV88")
+              if updated != original:
+                  path.write_text(updated, encoding="utf-8")
+                  changed_files += 1
+                  replacements += original.count("F168")
+
+          print(f"OV88 branding applied: {replacements} replacement(s) across {changed_files} text asset(s)")
+          if not Path("dist/index.html").is_file():
+              raise SystemExit("index.html missing after branding step")
+          PY
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
