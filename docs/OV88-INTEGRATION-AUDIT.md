@@ -62,3 +62,16 @@ Không an toàn khi thay trang OV88 hiện tại bằng HTML snapshot và tuyên
 ### An toàn triển khai
 
 Không sửa `main`, không tạo/merge PR, không deploy Production, không thay đổi DNS và không tạo tài nguyên trả phí trong cập nhật này.
+
+
+## Cloudflare Pages Preview deployment (2026-12-01)
+
+- Reused the existing Cloudflare Pages project `f168-preview`; no new Cloudflare project or paid resource was created.
+- Project build now copies the branch-root `index.html`, `styles/`, and `scripts/` into `dist/`. The previous ZIP-extraction build did not serve the new root-level OV88 UI.
+- Added `feature/ov88-black-red-gold` to the project's Preview branch allowlist.
+- Confirmed `production_branch=main` and `production_deployments_enabled=false`.
+- Successful Preview deployment: https://fcb7ab79.f168-preview.pages.dev
+- Branch alias: https://feature-ov88-black-red-gold.f168-preview.pages.dev
+- Deployment commit: `bbbf815589af04bbaf7b9de9d68c4f1873bf8993`; Cloudflare build and deploy stages both succeeded.
+- GitHub Actions workflow `OV88 Preview CI` was created, but its first two runs reported failure. The connector could not retrieve their job logs/step details, so the cause is not yet established. Cloudflare Pages Preview build succeeded independently.
+- A separate ad-hoc Pages API deployment request unexpectedly resolved to the project's `main` production branch and failed during build. It did not complete a deployment. No Production deployment setting or DNS record was changed. Do not use that ad-hoc deployment API path again; branch Preview deployments must be initiated by the configured Git integration.
