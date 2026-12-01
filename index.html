@@ -24,22 +24,18 @@
     </section>
     <section class="quick-links" aria-label="Truy cập nhanh"><a href="#casino"><span class="quick-icon">♛</span><span><b>CASINO TRỰC TUYẾN</b><small>Không gian đẳng cấp</small></span><i>↗</i></a><a href="#slots"><span class="quick-icon">✹</span><span><b>KHO TRÒ CHƠI</b><small>Đa dạng lựa chọn</small></span><i>↗</i></a><a href="#sports"><span class="quick-icon">♜</span><span><b>THỂ THAO</b><small>Theo dõi đam mê</small></span><i>↗</i></a><a href="#promotions"><span class="quick-icon">♕</span><span><b>ƯU ĐÃI ĐẶC QUYỀN</b><small>Quà tặng thành viên</small></span><i>↗</i></a></section>
     <section class="lobby-section" id="casino"><div class="section-heading"><div><p class="eyebrow">OV88 GAME LOBBY</p><h2>KHÁM PHÁ <em>SẢNH CHƠI</em></h2></div><a class="view-all" href="#games">XEM TẤT CẢ <span>→</span></a></div>
-      <div class="category-tabs" id="games"><a class="selected" href="#casino">TẤT CẢ</a><a href="#casino">CASINO</a><a href="#slots" id="slots">NỔ HŨ</a><a href="#fishing" id="fishing">BẮN CÁ</a><a href="#sports" id="sports">THỂ THAO</a><a href="#casino">GAME BÀI</a></div>
+      <div class="category-tabs" id="games" role="group" aria-label="Lọc sảnh chơi"><button class="selected" type="button" data-filter="all" aria-pressed="true">TẤT CẢ</button><button type="button" data-filter="casino" aria-pressed="false">CASINO</button><button type="button" data-filter="slots" aria-pressed="false">NỔ HŨ</button><button type="button" data-filter="fishing" aria-pressed="false">BẮN CÁ</button><button type="button" data-filter="sports" aria-pressed="false">THỂ THAO</button></div>
       <div class="game-grid">
-        <a class="game-card game-red" href="#casino"><div class="game-art"><span class="game-symbol">♛</span><span class="game-tag">NỔI BẬT</span></div><div class="game-info"><span><b>CASINO LIVE</b><small>Trải nghiệm trực tiếp</small></span><i>↗</i></div></a>
-        <a class="game-card game-gold" href="#slots"><div class="game-art"><span class="game-symbol">✹</span><span class="game-tag">HOT</span></div><div class="game-info"><span><b>THẾ GIỚI NỔ HŨ</b><small>Kho trò chơi đặc sắc</small></span><i>↗</i></div></a>
-        <a class="game-card game-dark" href="#fishing"><div class="game-art"><span class="game-symbol">♆</span></div><div class="game-info"><span><b>ĐẠI DƯƠNG BẮN CÁ</b><small>Săn tìm kho báu</small></span><i>↗</i></div></a>
-        <a class="game-card game-crimson" href="#sports"><div class="game-art"><span class="game-symbol">⚽</span></div><div class="game-info"><span><b>THỂ THAO</b><small>Đa dạng bộ môn</small></span><i>↗</i></div></a>
+        <a class="game-card game-red" data-category="casino" href="#login"><div class="game-art"><span class="game-symbol">♛</span><span class="game-tag">NỔI BẬT</span></div><div class="game-info"><span><b>CASINO LIVE</b><small>Trải nghiệm trực tiếp</small></span><i>↗</i></div></a>
+        <a class="game-card game-gold" data-category="slots" href="#login"><div class="game-art"><span class="game-symbol">✹</span><span class="game-tag">HOT</span></div><div class="game-info"><span><b>THẾ GIỚI NỔ HŨ</b><small>Kho trò chơi đặc sắc</small></span><i>↗</i></div></a>
+        <a class="game-card game-dark" data-category="fishing" href="#login"><div class="game-art"><span class="game-symbol">♆</span></div><div class="game-info"><span><b>ĐẠI DƯƠNG BẮN CÁ</b><small>Săn tìm kho báu</small></span><i>↗</i></div></a>
+        <a class="game-card game-crimson" data-category="sports" href="#login"><div class="game-art"><span class="game-symbol">⚽</span></div><div class="game-info"><span><b>THỂ THAO</b><small>Đa dạng bộ môn</small></span><i>↗</i></div></a>
       </div>
     </section>
     <section class="promo-strip" id="promotions"><div><p class="eyebrow">ĐẶC QUYỀN DÀNH RIÊNG CHO BẠN</p><h2>ƯU ĐÃI <em>ĐỘC QUYỀN</em></h2><p>Khám phá các chương trình thành viên tại OV88.</p></div><a class="btn btn-gold" href="#register">KHÁM PHÁ NGAY <span>→</span></a></section>
   </main>
-  <footer class="site-footer"><a class="brand footer-brand" href="#"><span class="brand-mark">OV</span><span class="brand-number">88</span><span class="brand-sub">BLACK LUXURY</span></a><p>OV88 — BLACK LUXURY EXPERIENCE</p><small>Giao diện xem trước. Các chức năng đăng nhập, trò chơi và giao dịch chưa được kết nối.</small></footer>
+  <div class="notice-modal" id="account-notice" hidden role="dialog" aria-modal="true" aria-labelledby="notice-title"><div class="notice-panel"><button class="notice-close" type="button" aria-label="Đóng">×</button><p class="eyebrow">OV88 • BLACK LUXURY</p><h2 id="notice-title">CHỨC NĂNG ĐANG HOÀN THIỆN</h2><p>Đây là bản Preview giao diện. Đăng nhập, đăng ký, trò chơi và giao dịch chưa kết nối backend. Không nhập mật khẩu hoặc thông tin thanh toán tại bản xem trước.</p><button class="btn btn-gold notice-confirm" type="button">ĐÃ HIỂU</button></div></div><footer class="site-footer"><a class="brand footer-brand" href="#"><span class="brand-mark">OV</span><span class="brand-number">88</span><span class="brand-sub">BLACK LUXURY</span></a><p>OV88 — BLACK LUXURY EXPERIENCE</p><small>Giao diện xem trước. Các chức năng đăng nhập, trò chơi và giao dịch chưa được kết nối.</small></footer>
   <nav class="mobile-nav" aria-label="Điều hướng di động"><a class="active" href="#home"><b>⌂</b><small>Trang chủ</small></a><a href="#casino"><b>♛</b><small>Sảnh chơi</small></a><a href="#promotions"><b>✦</b><small>Ưu đãi</small></a><a href="#login"><b>◉</b><small>Tài khoản</small></a></nav>
-  <script>
-    const toggle=document.querySelector('.menu-toggle');
-    const nav=document.querySelector('.desktop-nav');
-    toggle?.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
-  </script>
+  <script src="./scripts/ov88-preview.js" defer></script>
 </body>
 </html>
